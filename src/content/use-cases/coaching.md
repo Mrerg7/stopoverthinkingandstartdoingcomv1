@@ -1,9 +1,9 @@
 ---
-title: "Life & Mindset Coaching"
-category: "Signature brand"
-icon: "fa-user-tie"
+title: "Coaching & Habit Programs"
+category: "Signature concept"
+icon: "coaching"
 gradient: "from-orange-400 to-amber-500"
 order: 1
 ---
 
-Your flagship site for the "Stop Overthinking → Start Doing" transformation program. Instant trust and perfect positioning for high-ticket coaching, group programs, and corporate workshops.
+A straightforward home for structured coaching cohorts, accountability workshops, or practical habit frameworks centered on turning hesitation into daily execution.

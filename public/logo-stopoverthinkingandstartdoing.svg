@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 96" width="640" height="96" fill="none" role="img" aria-label="stopoverthinkingandstartdoing.com logo">
+  <defs>
+    <linearGradient id="soBadge" x1="0" y1="0" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="soWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Orange rounded emblem badge matching original site rocket/momentum icon -->
+  <rect x="6" y="12" width="72" height="72" rx="20" fill="url(#soBadge)"/>
+  <rect x="7.5" y="13.5" width="69" height="69" rx="18.5" stroke="#fed7aa" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Clean rocket / forward launch vector -->
+  <g transform="translate(20, 26)" stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 22c-3.5 3.5-8.5 5-13 5 0-4.5 1.5-9.5 5-13L26 2c5.5-1.5 11.5-1.5 16 0-1.5 4.5-1.5 10.5 0 16L30 30c-3.5 3.5-8.5 5-13 5" fill="none" opacity="0"/>
+    <path d="M35 9C35 9 32.5 18 25.5 25L19 18.5C26 11.5 35 9 35 9Z" fill="#ffffff" fill-opacity="0.16"/>
+    <path d="M25.5 25L20 30.5L18.5 24.5L13.5 23L19 18.5"/>
+    <path d="M12 31C12 27.5 14 25.5 17 25.5"/>
+    <circle cx="27.5" cy="16.5" r="2.2" fill="#ffffff" stroke="none"/>
+    <path d="M9 19L15 17M25 29L23 35"/>
+  </g>
+
+  <!-- Two-tone wordmark matching original branding -->
+  <text x="96" y="51" font-family="Space Grotesk, Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.8">
+    <tspan fill="#ffffff">stopoverthinking</tspan><tspan fill="url(#soWord)">andstartdoing</tspan><tspan fill="#94a3b8" font-size="22" font-weight="600">.com</tspan>
+  </text>
+  <text x="98" y="74" fill="#cbd5e1" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.4">
+    DOMAIN NAME FOR SALE  •  SERIOUS OFFERS CONSIDERED
+  </text>
+</svg>

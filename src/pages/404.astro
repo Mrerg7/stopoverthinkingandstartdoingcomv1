@@ -1,0 +1,36 @@
+---
+import { SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`Page Not Found | ${SITE.domain}`}
+  description={`The requested page could not be found on ${SITE.domain}. ${SITE.offerLine}.`}
+  canonicalURL={false}
+  noindex={true}
+>
+  <section class="flex min-h-[70vh] flex-col items-center justify-center bg-slate-950 px-5 pt-28 pb-20 text-center text-white">
+    <p class="text-xs font-bold uppercase tracking-[3px] text-orange-400">404</p>
+    <h1 class="mt-2 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+      Page Not Found
+    </h1>
+    <p class="mt-4 max-w-md text-base leading-relaxed text-slate-300">
+      The page you requested does not exist. <span class="font-mono text-orange-300">{SITE.domain}</span> is
+      offered as a domain-only sale &mdash; {SITE.offerLine.toLowerCase()}.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a
+        href="/"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-3xl bg-orange-500 px-7 py-3 text-sm font-semibold text-slate-950 no-underline transition-colors hover:bg-orange-400"
+      >
+        Back to Home
+      </a>
+      <a
+        href={SITE.mailto}
+        class="inline-flex min-h-[48px] items-center justify-center rounded-3xl border border-white/30 px-7 py-3 text-sm font-semibold text-white no-underline transition-colors hover:bg-white/10"
+      >
+        Email an Offer
+      </a>
+    </div>
+  </section>
+</BaseLayout>

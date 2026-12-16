@@ -1,9 +1,9 @@
 ---
-title: "Affiliate & Review Sites"
-category: "High-converting asset"
-icon: "fa-store"
+title: "Editorial & Resource Guides"
+category: "Content library"
+icon: "guide"
 gradient: "from-orange-400 to-amber-500"
 order: 6
 ---
 
-Monetize through top self-help tools, books (Atomic Habits, etc.), coaching platforms, and courses. The domain itself pre-sells trust and intent. Extremely strong for SEO + affiliate funnels.
+A focused editorial destination for evidence-based essays, decision checklists, reading lists, and practical exercises addressing procrastination and perfectionism.

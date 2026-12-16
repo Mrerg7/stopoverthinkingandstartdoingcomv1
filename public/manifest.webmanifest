@@ -1,0 +1,21 @@
+{
+  "name": "stopoverthinkingandstartdoing.com",
+  "short_name": "Start Doing",
+  "description": "stopoverthinkingandstartdoing.com is a descriptive .com domain name offered for sale. Serious offers considered.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

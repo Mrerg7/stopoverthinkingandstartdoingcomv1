@@ -1,9 +1,9 @@
 ---
-title: "Productivity SaaS & Apps"
-category: "Perfect brand name"
-icon: "fa-mobile-screen-button"
+title: "Productivity Software & Apps"
+category: "Product identity"
+icon: "app"
 gradient: "from-orange-400 to-amber-500"
 order: 2
 ---
 
-Launch the ultimate "Do It Now" decision engine, habit builder, or AI accountability coach. The domain itself sells the value proposition before users even read the headline.
+Well suited for a lightweight decision-making app, daily focus timer, habit tracker, or task tool whose web address communicates the product promise immediately.

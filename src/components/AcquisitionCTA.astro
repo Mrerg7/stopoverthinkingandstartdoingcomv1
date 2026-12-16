@@ -1,28 +1,47 @@
 ---
-import { ACQUISITION_MAILTO } from '../consts';
+import { SITE } from '../consts';
 
 interface Props {
   label: string;
   variant?: 'accent' | 'outline' | 'white';
   class?: string;
-  icon?: string;
+  icon?: 'arrow' | 'lock' | 'mail';
 }
 
 const { label, variant = 'accent', class: className = '', icon } = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center gap-x-3 px-9 py-4 font-semibold text-lg rounded-3xl transition-all group';
+const baseClasses =
+  'inline-flex min-h-[52px] items-center justify-center gap-x-2.5 px-8 py-3.5 font-semibold text-base sm:text-lg rounded-3xl transition-all group no-underline';
 
 const variantClasses: Record<string, string> = {
-  accent: 'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white shadow-xl shadow-orange-500/25 w-full sm:w-auto',
-  outline: 'border border-white/30 hover:bg-white/5 active:bg-white/10 text-white w-full sm:w-auto',
-  white: 'bg-white text-slate-950 hover:bg-orange-50 active:bg-white shadow-xl w-full sm:w-auto',
+  accent:
+    'bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-slate-950 shadow-xl shadow-orange-500/20 w-full sm:w-auto',
+  outline:
+    'border border-white/30 hover:bg-white/10 active:bg-white/15 text-white w-full sm:w-auto',
+  white:
+    'bg-white text-slate-950 hover:bg-orange-50 active:bg-white shadow-xl w-full sm:w-auto',
 };
 ---
 
 <a
-  href={ACQUISITION_MAILTO}
+  href={SITE.mailto}
   class={`${baseClasses} ${variantClasses[variant] || variantClasses.accent} ${className}`}
 >
   <span>{label}</span>
-  {icon && <i class={`fa-solid ${icon} group-active:scale-95 transition-transform`}></i>}
+  {icon === 'arrow' && (
+    <svg class="h-5 w-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+    </svg>
+  )}
+  {icon === 'lock' && (
+    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+    </svg>
+  )}
+  {icon === 'mail' && (
+    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
+      <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
+    </svg>
+  )}
 </a>

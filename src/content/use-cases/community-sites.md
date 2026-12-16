@@ -1,9 +1,9 @@
 ---
-title: "Community & Membership Sites"
-category: "Movement brand"
-icon: "fa-users"
+title: "Accountability Communities"
+category: "Member hub"
+icon: "community"
 gradient: "from-orange-400 to-amber-500"
 order: 5
 ---
 
-Build the go-to online home for people ready to stop spiraling and start executing. Accountability groups, challenges, masterminds — all powered by a name that instantly resonates.
+A natural gathering point for peer accountability groups, thirty-day action sprints, founder check-ins, and member workshops built around shipping real work.

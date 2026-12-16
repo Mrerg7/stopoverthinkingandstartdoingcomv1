@@ -1,68 +1,70 @@
 ---
-import { ACQUISITION_MAILTO, SITE } from '../consts';
+import { SITE } from '../consts';
 import AcquisitionCTA from './AcquisitionCTA.astro';
 
 interface Props {
-  disclaimer: string;
+  disclaimer?: string;
 }
 
-const { disclaimer } = Astro.props;
-const year = new Date().getFullYear();
+const { disclaimer = SITE.legalNotice } = Astro.props;
 ---
 
 <footer id="acquire" class="border-t border-white/10 bg-zinc-950">
-  <div class="mx-auto max-w-screen-xl px-6 py-20">
-    <!-- Sophisticated CTA Card -->
-    <div class="relative overflow-hidden rounded-[2rem] border border-orange-500/25 bg-gradient-to-br from-zinc-950 via-orange-950/20 to-black p-10 md:p-14">
+  <div class="mx-auto max-w-screen-xl px-5 py-16 sm:px-6 sm:py-20">
+    <!-- Acquisition CTA Card -->
+    <div class="relative overflow-hidden rounded-[2rem] border border-orange-500/25 bg-gradient-to-br from-zinc-950 via-orange-950/20 to-black p-8 sm:p-10 md:p-14">
       <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-orange-600/15 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-amber-600/10 blur-3xl" aria-hidden="true"></div>
 
       <div class="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
-          <p class="mb-3 text-xs font-black uppercase tracking-[3px] text-orange-400">
-            Domain acquisition
+          <p class="mb-3 text-xs font-bold uppercase tracking-[3px] text-orange-400">
+            Domain acquisition &bull; {SITE.offerLine}
           </p>
-          <h2 class="font-display text-4xl tracking-tight md:text-5xl text-white">
-            {SITE.name} is available for acquisition
+          <h2 class="break-words font-display text-3xl tracking-tight text-white sm:text-4xl md:text-5xl">
+            {SITE.domain} is available for acquisition
           </h2>
-          <p class="mt-5 max-w-xl text-lg text-zinc-400">
-            Serious buyers and strategic acquirers: connect directly for confidential terms,
-            transfer logistics, and flexible closing options. One premium asset. One point of contact.
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Direct private inquiry for this domain-only sale. {SITE.offerLine}. Agreed transfers close
+            securely through an escrow provider chosen by buyer and seller.
           </p>
           <p class="mt-6 font-mono text-sm text-orange-300">
-            <a href={ACQUISITION_MAILTO} class="hover:text-white transition-colors no-underline">
-              {SITE.acquisitionEmail}
+            <a href={SITE.mailto} class="no-underline transition-colors hover:text-white">
+              {SITE.email}
             </a>
           </p>
         </div>
 
-        <div class="flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
-          <AcquisitionCTA label="Request acquisition terms" variant="accent" class="w-full" icon="fa-envelope" />
+        <div class="flex flex-col gap-4 sm:flex-row lg:flex-col">
+          <AcquisitionCTA label="Email an Offer" variant="accent" class="w-full" icon="mail" />
           <a
-            href={ACQUISITION_MAILTO}
-            class="inline-flex w-full items-center justify-center gap-2 rounded-3xl border border-white/20 px-8 py-4 text-sm font-semibold text-zinc-300 transition hover:border-white/50 hover:text-white no-underline"
+            href="/legal/"
+            class="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-3xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-zinc-200 no-underline transition hover:border-white/50 hover:text-white"
           >
-            <i class="fas fa-shield-halved text-emerald-400" aria-hidden="true"></i>
-            Escrow-ready • Direct response
+            <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>Legal &amp; Transfer Notice</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Disclaimer -->
-    <p class="mx-auto mt-12 max-w-4xl text-center text-xs leading-relaxed text-zinc-500">
+    <!-- Required Legal Disclaimer -->
+    <p class="mx-auto mt-10 max-w-4xl text-center text-xs leading-relaxed text-zinc-400">
       {disclaimer}
     </p>
 
     <!-- Footer Bottom -->
-    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 md:flex-row">
-      <div>&copy; {year} {SITE.name} — Premium Domain Asset</div>
-      <div class="flex gap-x-6">
-        <a href="/" class="hover:text-zinc-300 no-underline">Home</a>
-        <a href={ACQUISITION_MAILTO} class="hover:text-zinc-300 no-underline">Contact for Acquisition</a>
+    <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-400 md:flex-row">
+      <div>© 2026 {SITE.domain}. All rights reserved.</div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <a href="/" class="no-underline hover:text-zinc-200">Home</a>
+        <a href="/legal/" class="no-underline hover:text-zinc-200">Legal &amp; Privacy</a>
+        <a href={SITE.mailto} class="no-underline hover:text-zinc-200">Contact ({SITE.email})</a>
       </div>
-      <div class="text-[10px] uppercase tracking-wider text-zinc-600">
-        Demonstration &amp; informational • Updated {SITE.updated}
+      <div class="text-[11px] uppercase tracking-wider text-zinc-400">
+        {SITE.offerLine}
       </div>
     </div>
   </div>

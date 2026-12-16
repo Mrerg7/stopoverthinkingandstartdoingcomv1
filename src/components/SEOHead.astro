@@ -1,0 +1,85 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalURL?: string | false;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalURL: propsCanonicalURL,
+  ogImage = SITE.ogImage,
+  noindex = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const normalizedPath =
+  pathname === '/' || pathname === '/index.html'
+    ? '/'
+    : pathname.endsWith('/')
+      ? pathname
+      : `${pathname}/`;
+
+const canonicalURL =
+  propsCanonicalURL === false
+    ? null
+    : propsCanonicalURL ?? new URL(normalizedPath, Astro.site ?? SITE.url).href;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+<meta name="google-site-verification" content={SITE.googleSiteVerification} />
+{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<link rel="icon" href={SITE.favicon} type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<link
+  rel="preload"
+  href="/fonts/space-grotesk-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/inter-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={SITE.ogImageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+
+<meta name="theme-color" content="#020617" />
+<meta name="format-detection" content="telephone=no" />

@@ -1,21 +1,50 @@
 ---
-import SEO from '../components/SEO.astro';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import SEOHead from '../components/SEOHead.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { SITE } from '../consts';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalURL?: string | false;
+  noindex?: boolean;
+  disclaimer?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonicalURL,
+  noindex = false,
+  disclaimer = SITE.legalNotice,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SEO title={title} description={description} path={Astro.url.pathname} />
+    <SEOHead
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+      noindex={noindex}
+    />
+    <StructuredData
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+    />
   </head>
-  <body class="overflow-x-hidden">
-    <slot />
+  <body class="overflow-x-hidden bg-slate-950 text-slate-200">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Nav />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer disclaimer={disclaimer} />
+    <script src="/js/site.js" defer></script>
   </body>
 </html>

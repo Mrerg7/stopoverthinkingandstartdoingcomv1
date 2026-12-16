@@ -6,10 +6,15 @@ export default defineConfig({
   site: 'https://stopoverthinkingandstartdoing.com',
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    format: 'directory',
+  },
   integrations: [
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+    }),
   ],
 });
