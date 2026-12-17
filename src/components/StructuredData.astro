@@ -10,7 +10,7 @@ interface Props {
 const {
   title = SITE.title,
   description = SITE.description,
-  canonicalURL,
+  canonicalURL
 } = Astro.props;
 
 const pageUrl = typeof canonicalURL === 'string' ? canonicalURL : `${SITE.url}/`;
@@ -29,8 +29,8 @@ const schemas = [
       '@type': 'ContactPoint',
       email: SITE.email,
       contactType: 'sales',
-      availableLanguage: 'English',
-    },
+      availableLanguage: 'English'
+    }
   },
   {
     '@context': 'https://schema.org',
@@ -39,7 +39,7 @@ const schemas = [
     name: SITE.domain,
     url: `${SITE.url}/`,
     description: SITE.description,
-    inLanguage: 'en-US',
+    inLanguage: 'en-US'
   },
   {
     '@context': 'https://schema.org',
@@ -53,37 +53,20 @@ const schemas = [
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: SITE.ogImage,
-      caption: SITE.ogImageAlt,
+      caption: SITE.ogImageAlt
     },
-    inLanguage: 'en-US',
+    inLanguage: 'en-US'
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'Product',
+    "@type": "Thing",
     '@id': `${SITE.url}/#domain`,
     name: `${SITE.domain} Domain Name`,
     description: `Descriptive five-word .com domain name offered as a domain-only sale. ${SITE.offerLine}.`,
     url: `${SITE.url}/`,
     category: 'Domain Name',
-    image: [SITE.ogImage],
-    brand: {
-      '@type': 'Brand',
-      name: SITE.domain,
-    },
-    offers: {
-      '@type': 'Offer',
-      url: `${SITE.url}/#acquire`,
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      description: `${SITE.offerLine}. Domain-only sale with transfer through an escrow provider chosen by buyer and seller.`,
-      seller: {
-        '@type': 'Organization',
-        name: SITE.domain,
-        url: `${SITE.url}/`,
-        email: SITE.email,
-      },
-    },
-  },
+    image: [SITE.ogImage]
+  }
 ];
 ---
 
